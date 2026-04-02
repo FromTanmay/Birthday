@@ -68,6 +68,11 @@
             margin-bottom: 5px;
         }
 
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
         .subtitle {
             color: #495057;
             margin-bottom: 25px;
@@ -92,7 +97,6 @@
             transform: translateY(-2px);
         }
 
-        /* Styling for the new Restart button */
         .restart-btn {
             background-color: transparent;
             color: #d6336c;
@@ -136,7 +140,6 @@
 
         .timeline-caption {
             font-size: 1.1rem;
-            /* Increased size for better readability */
             color: #495057;
             margin-bottom: 25px;
             min-height: 48px;
@@ -188,12 +191,149 @@
             transform: scale(1.2);
         }
 
+        /* --- ENVELOPE ANIMATION STYLES --- */
+        .envelope-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 260px;
+            height: 170px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .env-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #f48fb1;
+            /* Outer envelope color */
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(214, 51, 108, 0.2);
+        }
+
+        .env-paper {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background-color: #fff;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+            color: #d6336c;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            transition: transform 0.8s ease 0.4s;
+            /* Waits for flap, then slides up */
+            z-index: 1;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .env-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        /* The folded front triangles of the envelope */
+        .env-front::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            border-left: 130px solid #ec407a;
+            border-top: 85px solid transparent;
+            border-bottom: 85px solid #ec407a;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .env-front::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            border-right: 130px solid #d81b60;
+            border-top: 85px solid transparent;
+            border-bottom: 85px solid #d81b60;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-top: 95px solid #f06292;
+            /* Top flap color */
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.2s;
+            z-index: 3;
+        }
+
+        .env-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 45px;
+            background-color: #c2185b;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            z-index: 4;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Classes applied via JS when clicked */
+        .envelope-wrapper.open .env-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .env-seal {
+            opacity: 0;
+        }
+
+        .envelope-wrapper.open .env-paper {
+            transform: translateY(-50px);
+            z-index: 3;
+        }
+
+        /* --- FULL LETTER REVEAL --- */
+        #full-letter-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
         .letter-content {
             text-align: left;
             line-height: 1.8;
-            /* More spacing between lines */
             font-size: 1.15rem;
-            /* Increased paragraph size */
             max-height: 55vh;
             overflow-y: auto;
             padding-right: 10px;
@@ -231,8 +371,6 @@
             .letter-content {
                 font-size: 1.05rem;
             }
-
-            /* Slightly smaller on mobile so it fits nicely */
         }
     </style>
 </head>
@@ -242,8 +380,8 @@
     <div class="glass-card">
 
         <div id="screen-welcome" class="screen active">
-            <h1>Happy 18th, Gauri! ❤️</h1>
-            <p class="subtitle">A walk into the SAFAR so far.</p>
+            <h1>Happy 18th, Khushi! ❤️</h1>
+            <p class="subtitle">A walk down memory lane.</p>
             <button onclick="startTimeline()">Start the Journey</button>
         </div>
 
@@ -259,23 +397,38 @@
                 <button id="btn-next" onclick="nextSlide()">Next →</button>
             </div>
 
-            <div class="dots-container" id="dots-container">
-            </div>
+            <div class="dots-container" id="dots-container"></div>
         </div>
 
         <div id="screen-letter" class="screen">
-            <h2>To my Ganudi,</h2>
-            <div class="letter-content">
-                <p>Happy 18th Birthday! Walking through these memories reminds me of exactly why you mean so much to me.
-                </p>
-                <p>Since I couldn't make you something by hand right now, I coded this space instead. It leaves no
-                    trace, but it's completely ours. Being long distance isn't always easy, but every call, every text,
-                    and every virtual date makes it all worth it.</p>
-                <p>I hope this year brings you as much happiness as you bring me. I can't wait until the day I can
-                    celebrate your birthday right next to you.</p>
-                <p>I love you!<br><strong>- Yours</strong></p>
+
+            <div class="envelope-area" id="envelope-area">
+                <div class="envelope-wrapper" id="env-wrapper" onclick="openEnvelope()">
+                    <div class="env-back"></div>
+                    <div class="env-paper">For Ganudi</div>
+                    <div class="env-front"></div>
+                    <div class="env-flap"></div>
+                    <div class="env-seal">❤️</div>
+                </div>
+                <p style="color: #d6336c; font-weight: 500; margin-top: 30px; font-size: 1.1rem;">Tap to open your
+                    letter</p>
             </div>
-            <button class="restart-btn" onclick="restartTimeline()">↺ Restart Journey</button>
+
+            <div id="full-letter-container">
+                <h2>To my Ganudi,</h2>
+                <div class="letter-content">
+                    <p>Happy 18th Birthday! Walking through these memories reminds me of exactly why you mean so much to
+                        me.</p>
+                    <p>Since I couldn't make you something by hand right now, I coded this space instead. It leaves no
+                        trace, but it's completely ours. Being long distance isn't always easy, but every call, every
+                        text, and every virtual date makes it all worth it.</p>
+                    <p>I hope this year brings you as much happiness as you bring me. I can't wait until the day I can
+                        celebrate your birthday right next to you.</p>
+                    <p>I love you!<br><strong>- Yours</strong></p>
+                </div>
+                <button class="restart-btn" onclick="restartTimeline()">↺ Restart Journey</button>
+            </div>
+
         </div>
 
     </div>
@@ -307,6 +460,10 @@
         const btnNext = document.getElementById('btn-next');
         const dotsContainer = document.getElementById('dots-container');
 
+        const envWrapper = document.getElementById('env-wrapper');
+        const envArea = document.getElementById('envelope-area');
+        const fullLetter = document.getElementById('full-letter-container');
+
         timelineData.forEach((_, index) => {
             const dot = document.createElement('div');
             dot.classList.add('dot');
@@ -334,7 +491,7 @@
             btnPrev.disabled = currentIndex === 0;
 
             if (currentIndex === timelineData.length - 1) {
-                btnNext.innerText = "Read My Letter";
+                btnNext.innerText = "Finish Journey";
             } else {
                 btnNext.innerText = "Next →";
             }
@@ -351,7 +508,6 @@
             } else {
                 screenTimeline.classList.remove('active');
                 screenLetter.classList.add('active');
-                createHearts();
             }
         }
 
@@ -362,19 +518,38 @@
             }
         }
 
-        // New Restart Function
+        // --- ENVELOPE LOGIC ---
+        function openEnvelope() {
+            // Trigger animation
+            envWrapper.classList.add('open');
+
+            // Wait 1.6 seconds for the user to watch the animation, then show letter
+            setTimeout(() => {
+                envArea.style.display = 'none';
+                fullLetter.style.display = 'block';
+
+                // Slight delay to allow CSS to register 'block' before changing opacity
+                setTimeout(() => {
+                    fullLetter.style.opacity = 1;
+                    createHearts(); // Trigger hearts when letter appears
+                }, 50);
+            }, 1600);
+        }
+
         function restartTimeline() {
-            // Hide the letter screen
             screenLetter.classList.remove('active');
 
-            // Remove any floating hearts that might still be on screen
             document.querySelectorAll('.heart').forEach(heart => heart.remove());
 
-            // Reset to the very first photo in the background
+            // Reset Envelope State
+            envWrapper.classList.remove('open');
+            envArea.style.display = 'flex';
+            fullLetter.style.display = 'none';
+            fullLetter.style.opacity = 0;
+
             currentIndex = 0;
             updateSlide();
 
-            // Show the welcome screen again
             screenWelcome.classList.add('active');
         }
 
