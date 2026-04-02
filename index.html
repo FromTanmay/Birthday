@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Gauri!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d6336c;
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #495057;
+            margin-bottom: 25px;
+        }
+
+        button {
+            background-color: #d6336c;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.4);
+        }
+
+        button:hover {
+            background-color: #a61e4d;
+            transform: translateY(-2px);
+        }
+
+        /* Styling for the new Restart button */
+        .restart-btn {
+            background-color: transparent;
+            color: #d6336c;
+            border: 2px solid #d6336c;
+            box-shadow: none;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .restart-btn:hover {
+            background-color: #d6336c;
+            color: white;
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #timeline-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: #d6336c;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .timeline-caption {
+            font-size: 1.1rem;
+            /* Increased size for better readability */
+            color: #495057;
+            margin-bottom: 25px;
+            min-height: 48px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #d6336c;
+            border: 2px solid #d6336c;
+            box-shadow: none;
+        }
+
+        .nav-btn:hover {
+            background-color: #d6336c;
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            border-color: #ccc;
+            color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(214, 51, 108, 0.3);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: #d6336c;
+            transform: scale(1.2);
+        }
+
+        .letter-content {
+            text-align: left;
+            line-height: 1.8;
+            /* More spacing between lines */
+            font-size: 1.15rem;
+            /* Increased paragraph size */
+            max-height: 55vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .heart {
+            position: fixed;
+            color: #ff4b72;
+            animation: floatUp 4s linear forwards;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 30px 20px;
+            }
+
+            .photo-container {
+                height: 250px;
+            }
+
+            .letter-content {
+                font-size: 1.05rem;
+            }
+
+            /* Slightly smaller on mobile so it fits nicely */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glass-card">
+
+        <div id="screen-welcome" class="screen active">
+            <h1>Happy 18th, Gauri! ❤️</h1>
+            <p class="subtitle">A walk into the SAFAR so far.</p>
+            <button onclick="startTimeline()">Start the Journey</button>
+        </div>
+
+        <div id="screen-timeline" class="screen">
+            <div class="photo-container">
+                <img id="timeline-img" src="" alt="Memory">
+            </div>
+            <div class="timeline-date" id="timeline-date">Date Here</div>
+            <div class="timeline-caption" id="timeline-caption">Caption here</div>
+
+            <div class="controls">
+                <button id="btn-prev" class="nav-btn" onclick="prevSlide()">← Back</button>
+                <button id="btn-next" onclick="nextSlide()">Next →</button>
+            </div>
+
+            <div class="dots-container" id="dots-container">
+            </div>
+        </div>
+
+        <div id="screen-letter" class="screen">
+            <h2>To my Ganudi,</h2>
+            <div class="letter-content">
+                <p>Happy 18th Birthday! Walking through these memories reminds me of exactly why you mean so much to me.
+                </p>
+                <p>Since I couldn't make you something by hand right now, I coded this space instead. It leaves no
+                    trace, but it's completely ours. Being long distance isn't always easy, but every call, every text,
+                    and every virtual date makes it all worth it.</p>
+                <p>I hope this year brings you as much happiness as you bring me. I can't wait until the day I can
+                    celebrate your birthday right next to you.</p>
+                <p>I love you!<br><strong>- Yours</strong></p>
+            </div>
+            <button class="restart-btn" onclick="restartTimeline()">↺ Restart Journey</button>
+        </div>
+
+    </div>
+
+    <script>
+        const timelineData = [
+            { img: "photo1.jpg", date: "The Beginning", caption: "Where our story started." },
+            { img: "photo2.jpg", date: "Month Year", caption: "Caption 2" },
+            { img: "photo3.jpg", date: "Month Year", caption: "Caption 3" },
+            { img: "photo4.jpg", date: "Month Year", caption: "Caption 4" },
+            { img: "photo5.jpg", date: "Month Year", caption: "Caption 5" },
+            { img: "photo6.jpg", date: "Month Year", caption: "Caption 6" },
+            { img: "photo7.jpg", date: "Month Year", caption: "Caption 7" },
+            { img: "photo8.jpg", date: "Month Year", caption: "Caption 8" },
+            { img: "photo9.jpg", date: "Month Year", caption: "Caption 9" },
+            { img: "photo10.jpg", date: "Today", caption: "Happy 18th Birthday! ❤️" }
+        ];
+
+        let currentIndex = 0;
+
+        const screenWelcome = document.getElementById('screen-welcome');
+        const screenTimeline = document.getElementById('screen-timeline');
+        const screenLetter = document.getElementById('screen-letter');
+
+        const imgEl = document.getElementById('timeline-img');
+        const dateEl = document.getElementById('timeline-date');
+        const captionEl = document.getElementById('timeline-caption');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const dotsContainer = document.getElementById('dots-container');
+
+        timelineData.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dotsContainer.appendChild(dot);
+        });
+
+        function startTimeline() {
+            screenWelcome.classList.remove('active');
+            screenTimeline.classList.add('active');
+            updateSlide();
+        }
+
+        function updateSlide() {
+            const data = timelineData[currentIndex];
+
+            imgEl.style.opacity = 0;
+            setTimeout(() => {
+                imgEl.src = data.img;
+                dateEl.innerText = data.date;
+                captionEl.innerText = data.caption;
+                imgEl.style.opacity = 1;
+            }, 200);
+
+            btnPrev.disabled = currentIndex === 0;
+
+            if (currentIndex === timelineData.length - 1) {
+                btnNext.innerText = "Read My Letter";
+            } else {
+                btnNext.innerText = "Next →";
+            }
+
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function nextSlide() {
+            if (currentIndex < timelineData.length - 1) {
+                currentIndex++;
+                updateSlide();
+            } else {
+                screenTimeline.classList.remove('active');
+                screenLetter.classList.add('active');
+                createHearts();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlide();
+            }
+        }
+
+        // New Restart Function
+        function restartTimeline() {
+            // Hide the letter screen
+            screenLetter.classList.remove('active');
+
+            // Remove any floating hearts that might still be on screen
+            document.querySelectorAll('.heart').forEach(heart => heart.remove());
+
+            // Reset to the very first photo in the background
+            currentIndex = 0;
+            updateSlide();
+
+            // Show the welcome screen again
+            screenWelcome.classList.add('active');
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.classList.add('heart');
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+
+</html>
